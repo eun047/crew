@@ -1,0 +1,6 @@
+{
+  "name": "CREW",
+  "description": "AI-powered YouTube/Instagram creator analytics platform for analyzing retention and generating hooks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

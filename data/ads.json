@@ -1,0 +1,10 @@
+[
+  {"id":1,"brand":"나이키 코리아","category":"스포츠/라이프스타일","minRetention":70,"budget":"300만원"},
+  {"id":2,"brand":"삼성전자","category":"IT/테크","minRetention":75,"budget":"500만원"},
+  {"id":3,"brand":"마켓컬리","category":"푸드/라이프","minRetention":60,"budget":"150만원"},
+  {"id":4,"brand":"넷플릭스 코리아","category":"엔터테인먼트","minRetention":65,"budget":"400만원"},
+  {"id": 5, "brand": "올리브영", "category": "뷰티/패션", "minRetention": 68, "budget": "250만원"},
+  {"id": 6, "brand": "현대자동차", "category": "모빌리티/테크", "minRetention": 80, "budget": "700만원"},
+  {"id": 7, "brand": "토스(Toss)", "category": "금융/정보전달", "minRetention": 72, "budget": "350만원"},
+  {"id": 8, "brand": "듀오링고", "category": "교육/자기계발", "minRetention": 55, "budget": "180만원"}
+]

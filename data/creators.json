@@ -1,0 +1,12 @@
+[
+  {"id":1,"name":"여행하는 민지","subscribers":45000,"category":"브이로그","retention":82,"avatar":"/avatars/avatar1.jpg"},
+  {"id":2,"name":"테크리뷰어 준","subscribers":128000,"category":"리뷰","retention":71,"avatar":"/avatars/avatar2.jpg"},
+  {"id":3,"name":"요리왕 서연","subscribers":89000,"category":"정보전달","retention":91,"avatar":"/avatars/avatar3.jpg"},
+  {"id":4,"name":"게임러 동현","subscribers":203000,"category":"엔터테인먼트","retention":58,"avatar":"/avatars/avatar4.jpg"},
+  {"id":5,"name":"뷰티 하은","subscribers":67000,"category":"리뷰","retention":76,"avatar":"/avatars/avatar5.jpg"},
+  {"id":6,"name":"캠핑파파 성호","subscribers":154000,"category":"브이로그","retention":65,"avatar":"/avatars/avatar6.jpg"},
+  {"id":7,"name":"닥터스포티 지웅","subscribers":310000,"category":"정보전달","retention":88,"avatar":"/avatars/avatar7.jpg"},
+  {"id":8,"name":"데일리 패션 윤아","subscribers":72000,"category":"리뷰","retention":79,"avatar":"/avatars/avatar8.jpg"},
+  {"id":9,"name":"웃음창고 민수","subscribers":420000,"category":"엔터테인먼트","retention":52,"avatar":"/avatars/avatar9.jpg"},
+  {"id":10,"name":"뮤직 아뜰리에 혜린","subscribers":185000,"category":"엔터테인먼트","retention":84,"avatar":"/avatars/avatar10.jpg"}
+]
