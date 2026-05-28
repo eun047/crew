@@ -2,19 +2,35 @@
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# Run and deploy your AI Studio app
+# CREW frontend
 
-This contains everything you need to run your app locally.
+Vite + React frontend for the CREW platform. Data is loaded from Supabase, and AI features call Supabase Edge Functions.
 
-View your app in AI Studio: https://ai.studio/apps/7a798447-d819-49b2-a070-7e38225f42d6
+## Environment
 
-## Run Locally
+Create `.env.local`:
 
-**Prerequisites:**  Node.js
+```env
+VITE_SUPABASE_URL="https://YOUR_PROJECT_REF.supabase.co"
+VITE_SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY"
+```
 
+Keep `GEMINI_API_KEY` only in Supabase Edge Function secrets.
+
+## Run locally
+
+**Prerequisites:** Node.js
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. Set the Supabase environment variables in `.env.local`
 3. Run the app:
    `npm run dev`
+
+## Deploy
+
+Deploy the frontend to Vercel with:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`

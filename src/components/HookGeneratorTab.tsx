@@ -3,6 +3,7 @@ import { Copy, Sparkles, Wand2, Check } from "lucide-react";
 import { cn } from "../lib/utils";
 import { motion, AnimatePresence } from "motion/react";
 import { AIHookResponse } from "../types";
+import { generateHooks } from "../lib/api";
 
 const GENRES = ["브이로그", "챌린지", "정보전달", "리뷰", "엔터테인먼트"];
 
@@ -26,20 +27,7 @@ export default function HookGeneratorTab() {
     setResult(null);
 
     try {
-      const response = await fetch("/api/hooks/generate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          genre,
-          keyword
-        })
-      });
-
-      if (!response.ok) throw new Error("API request failed");
-
-      const data = await response.json();
+      const data = await generateHooks({ genre, keyword });
       setResult(data);
     } catch (error) {
       console.error(error);

@@ -4,6 +4,7 @@ import { Users, Target, ShieldCheck, ShieldAlert, Instagram, Youtube, Loader2 } 
 import { Creator, AdCampaign } from "../types";
 import { cn } from "../lib/utils";
 import { motion } from "motion/react";
+import { getDashboardData, matchAdsForCreator } from "../lib/api";
 
 export default function MCNDashboardTab() {
   const [creators, setCreators] = useState<Creator[]>([]);
@@ -13,12 +14,9 @@ export default function MCNDashboardTab() {
   const [matchResult, setMatchResult] = useState<{ matchedAds: AdCampaign[], unmatchedAds: AdCampaign[] } | null>(null);
 
   useEffect(() => {
-    Promise.all([
-      fetch("/api/creators").then(res => res.json()),
-      fetch("/api/ads").then(res => res.json())
-    ]).then(([creatorsData, adsData]) => {
-      setCreators(creatorsData);
-      setAds(adsData);
+    getDashboardData().then(({ creators, ads }) => {
+      setCreators(creators);
+      setAds(ads);
       setIsLoading(false);
     }).catch(err => {
       console.error("Failed to fetch dashboard data", err);
@@ -29,16 +27,10 @@ export default function MCNDashboardTab() {
   const handleMatch = async (creatorId: any) => {
     setSelectedCreatorId(creatorId);
     try {
-      const res = await fetch("/api/ads/match", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ creatorId })
-      });
-      const data = await res.json();
-      setMatchResult({
-        matchedAds: data.matchedAds,
-        unmatchedAds: data.unmatchedAds
-      });
+      const creator = creators.find((item) => item.id === creatorId);
+      if (!creator) throw new Error("Creator not found");
+
+      setMatchResult(matchAdsForCreator(creator, ads));
     } catch (err) {
       console.error("Match failed", err);
     }

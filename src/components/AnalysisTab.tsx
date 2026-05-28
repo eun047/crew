@@ -13,6 +13,7 @@ import { RefreshCcw, CheckCircle2, AlertTriangle, AlertCircle, Info } from "luci
 import { VideoSample } from "../types";
 import { cn } from "../lib/utils";
 import { motion, AnimatePresence } from "motion/react";
+import { diagnoseVideo, getRandomVideo } from "../lib/api";
 
 export default function AnalysisTab() {
   const [currentVideo, setCurrentVideo] = useState<VideoSample | null>(null);
@@ -28,8 +29,7 @@ export default function AnalysisTab() {
 
   const fetchRandomVideo = async () => {
     try {
-      const res = await fetch("/api/videos/random");
-      const data = await res.json();
+      const data = await getRandomVideo();
       setCurrentVideo(data);
       setDiagnosisResult(null);
     } catch (err) {
@@ -51,16 +51,16 @@ export default function AnalysisTab() {
     
     try {
       const retentionAt3s = currentVideo.data.find(d => d.time === 3)?.retention || 0;
-      const res = await fetch("/api/diagnose", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ retention3s: retentionAt3s })
+      const data = await diagnoseVideo({
+        retention3s: retentionAt3s,
+        title: currentVideo.title,
       });
-      const data = await res.json();
       
       setDiagnosisResult({
         ...data,
-        retention: retentionAt3s
+        retention: retentionAt3s,
+        insight: data.insight ?? data.guide,
+        strategy: data.strategy ?? "초반 3초 안에 핵심 장면과 키워드를 더 명확하게 배치해 시청자의 기대와 실제 콘텐츠를 빠르게 연결하세요.",
       });
     } catch (err) {
       console.error("Diagnosis failed", err);
