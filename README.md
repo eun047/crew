@@ -31,5 +31,5 @@ CREW(크루)는 크리에이터의 쇼츠 및 영상 콘텐츠 분석부터 비�
 
 ---
 
-## 배포 링크
+## 배포 링크 (Live Demo)
 https://crew-drab.vercel.app/
