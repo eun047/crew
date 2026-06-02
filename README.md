@@ -1,36 +1,35 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+#  CREW (크루)
+### AI 기반 크리에이터 3초 유지율 진단 및 비즈니스 매칭 플랫폼
+> **2026학년도 1학기 '꿈꾸는 기업메이커' 프로젝트**
 
-# CREW frontend
+CREW(크루)는 크리에이터의 쇼츠 및 영상 콘텐츠 분석부터 비즈니스(광고) 매칭, 그리고 AI 기반 카피라이팅까지 한 번에 해결하는 **AI Creator Analytics & Matching Platform**입니다.
 
-Vite + React frontend for the CREW platform. Data is loaded from Supabase, and AI features call Supabase Edge Functions.
+---
 
-## Environment
+##  주요 기능 (Key Features)
 
-Create `.env.local`:
+###  1. 초반 3초 유지율 진단 (Creator Analysis)
+* **3초 유지율** (영상을 클릭한 시청자 중 최소 3초 이상 시청한 비율) 데이터를 분석하여 콘텐츠 도입부의 강점을 수치화합니다.
+* 유지율 점수에 따라 후킹 단계별 등급(성공/양호/개선 필요/위험)을 분류하고, 시청자 이탈을 막기 위한 맞춤형 분석 리포트와 개선 전략을 제안합니다.
 
-```env
-VITE_SUPABASE_URL="https://YOUR_PROJECT_REF.supabase.co"
-VITE_SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY"
-```
+###  2. AI 후킹 카피라이터 (Hook Generator)
+* OpenAI API(GPT-4o-mini)를 활용하여, 영상의 장르와 키워드에 최적화된 콘텐츠 솔루션을 제공합니다.
+* 시청자의 눈길을 사로잡을 **후킹 멘트(Hook)**, **매력적인 영상 제목**, 그리고 **추천 해시태그**를 클릭 한 번으로 자동 생성합니다.
 
-Keep `GEMINI_API_KEY` only in Supabase Edge Function secrets.
+###  3. MCN 대시보드 및 광고 매칭 (MCN Dashboard & Matching)
+* 소속 크리에이터들의 핵심 지표를 한눈에 관리하는 대시보드입니다.
+* 광고 캠페인의 조건(최소 유지율 등)과 크리에이터의 분석 데이터를 매칭하여, 최적의 광고 집행 파트너를 자동으로 추천하고 효율적인 비즈니스 연결을 돕습니다.
 
-## Run locally
+---
 
-**Prerequisites:** Node.js
+##  기술 스택 (Technology Stack)
 
-1. Install dependencies:
-   `npm install`
-2. Set the Supabase environment variables in `.env.local`
-3. Run the app:
-   `npm run dev`
+* **Frontend**: `React 19`, `Vite`, `Tailwind CSS 4.x`, `Motion`, `Recharts`, `Lucide React`
+* **Backend**: `Express`, `Node.js`, `TSX`
+* **AI Integration**: `OpenAI API (GPT-4o-mini)`
+* **Build Tools**: `TypeScript`, `ESBuild`
 
-## Deploy
+---
 
-Deploy the frontend to Vercel with:
-
-- Build command: `npm run build`
-- Output directory: `dist`
-- Environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+## 배포 링크
+https://crew-drab.vercel.app/
